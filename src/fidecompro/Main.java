@@ -4,13 +4,17 @@ import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
+        Thread hiloServidor = new Thread(new ServidorFacturacion());
+        hiloServidor.setDaemon(true);
+        hiloServidor.start();
+
         SwingUtilities.invokeLater(() -> {
             new VentanaLogin().setVisible(true);
         });
     }
 }
-// Registro de actualizacion final y trazabilidad del proyecto Fidecompro
+
 class TrazabilidadEntrega {
-    static final String RAMA_ENTREGA = "actualizacion-final-fidecompro";
-    static final String VERSION_ENTREGA = "Avance2-Final";
+    static final String RAMA_ENTREGA = "implementacion-redes-bd-fidecompro";
+    static final String VERSION_ENTREGA = "EntregaFinal-Redes-BD";
 }
